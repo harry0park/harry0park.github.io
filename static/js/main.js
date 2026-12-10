@@ -671,8 +671,11 @@ function initializeGallery() {
     const totalPhotos = config.content.gallery.total_photos;
     const imageNumbers = Array.from({length: totalPhotos}, (_, i) => i + 1);
 
+    const videoNumbers = new Set(config.content.gallery.videos || []);
+
     photos = imageNumbers.map(num => ({
         src: `${config.assets.gallery_path}${num}.webp`,
+        video: videoNumbers.has(num) ? `${config.assets.gallery_path}${num}.mp4` : null,
         key: num
     }));
 
@@ -691,6 +694,7 @@ function renderPhotoGrid() {
         return `
             <div class="photo-item" data-index="${index}" onclick="openGalleryLightbox(${index})">
                 <img data-src="${photo.src}" alt="Gallery photo ${index + 1}" loading="lazy" decoding="async" style="background: #f5f5f5;" />
+                ${photo.video ? '<span class="photo-video-badge" aria-label="동영상"></span>' : ''}
             </div>
         `;
     }).join('');
@@ -716,7 +720,7 @@ function openGalleryLightbox(index) {
     const lightboxImage = document.getElementById('lightbox-image');
 
     if (lightbox && lightboxImage && photos[index]) {
-        lightboxImage.src = photos[index].src;
+        showLightboxMedia(photos[index]);
         lightbox.style.display = 'flex';
         document.body.style.overflow = 'hidden';
 
@@ -734,6 +738,35 @@ function closeGalleryLightbox() {
         lightbox.style.display = 'none';
         document.body.style.overflow = '';
     }
+    stopLightboxVideo();
+}
+
+// 라이트박스에 사진 또는 동영상 표시
+function showLightboxMedia(photo) {
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxVideo = document.getElementById('lightbox-video');
+
+    if (photo.video && lightboxVideo) {
+        lightboxImage.style.display = 'none';
+        lightboxVideo.poster = photo.src;
+        lightboxVideo.src = photo.video;
+        lightboxVideo.style.display = '';
+        lightboxVideo.play().catch(() => {});
+    } else {
+        stopLightboxVideo();
+        lightboxImage.src = photo.src;
+        lightboxImage.style.display = '';
+    }
+}
+
+function stopLightboxVideo() {
+    const lightboxVideo = document.getElementById('lightbox-video');
+    if (lightboxVideo) {
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute('src');
+        lightboxVideo.load();
+        lightboxVideo.style.display = 'none';
+    }
 }
 
 // 라이트박스 네비게이션
@@ -749,9 +782,8 @@ function navigateLightbox(direction) {
         currentLightboxIndex = newIndex;
     }
 
-    const lightboxImage = document.getElementById('lightbox-image');
-    if (lightboxImage && photos[currentLightboxIndex]) {
-        lightboxImage.src = photos[currentLightboxIndex].src;
+    if (photos[currentLightboxIndex]) {
+        showLightboxMedia(photos[currentLightboxIndex]);
     }
 }
 
@@ -1955,8 +1987,8 @@ window.handleFileSelect = handleFileSelect;
 
 // ==================== Snaps 섹션 업로드 기능 ====================
 
-// 업로드 허용 시작 시간 (한국시간 기준: 2026-05-17 12:00:00)
-const UPLOAD_START_TIME_KST = new Date('2026-05-17T12:00:00+09:00');
+// 업로드 허용 시작 시간 (한국시간 기준: 2027-05-23 12:00:00)
+const UPLOAD_START_TIME_KST = new Date('2027-05-23T12:00:00+09:00');
 
 /**
  * 현재 한국시간이 업로드 허용 시간인지 확인
@@ -1996,7 +2028,7 @@ function updateSnapUploadStatus() {
 function openSnapUpload() {
     // 한국시간 기준으로 업로드 허용 시간 체크
     if (!isUploadAllowed()) {
-        showToast('2026년 5월 17일 12:00(한국시간)부터 업로드 가능합니다.');
+        showToast('2027년 5월 23일 12:00(한국시간)부터 업로드 가능합니다.');
         return;
     }
 

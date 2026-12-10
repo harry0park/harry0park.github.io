@@ -512,3 +512,24 @@
         grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
     }
 }
+/* 갤러리: 동영상이 있는 사진 표시 */
+.photo-video-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+.photo-video-badge::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent #fff;
+}
