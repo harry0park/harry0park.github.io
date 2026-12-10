@@ -1987,15 +1987,34 @@ window.handleFileSelect = handleFileSelect;
 
 // ==================== Snaps 섹션 업로드 기능 ====================
 
-// 업로드 허용 시작 시간 (한국시간 기준: 2027-05-23 12:00:00)
-const UPLOAD_START_TIME_KST = new Date('2027-05-23T12:00:00+09:00');
+/**
+ * 업로드 허용 시작 시간 (한국시간)
+ * config.wedding.date (예식일) + config.content.snaps.upload_open_time (기본 "12:00")
+ * Snaps 초기화가 initializePage 보다 먼저 실행될 수 있어 config-data 를 직접 읽습니다.
+ */
+function getUploadStartInfo() {
+    let cfg = config;
+    if (!cfg) {
+        const el = document.getElementById('config-data');
+        cfg = el ? JSON.parse(el.textContent) : null;
+    }
+    if (!cfg) return null;
+
+    const { year, month, day } = cfg.wedding.date;
+    const time = (cfg.content.snaps && cfg.content.snaps.upload_open_time) || '12:00';
+    const pad = n => String(n).padStart(2, '0');
+    return {
+        date: new Date(`${year}-${pad(month)}-${pad(day)}T${time}:00+09:00`),
+        label: `${year}년 ${month}월 ${day}일 ${time}`
+    };
+}
 
 /**
  * 현재 한국시간이 업로드 허용 시간인지 확인
  */
 function isUploadAllowed() {
-    const now = new Date();
-    return now >= UPLOAD_START_TIME_KST;
+    const info = getUploadStartInfo();
+    return !info || new Date() >= info.date;
 }
 
 /**
@@ -2028,7 +2047,7 @@ function updateSnapUploadStatus() {
 function openSnapUpload() {
     // 한국시간 기준으로 업로드 허용 시간 체크
     if (!isUploadAllowed()) {
-        showToast('2027년 5월 23일 12:00(한국시간)부터 업로드 가능합니다.');
+        showToast(`${getUploadStartInfo().label}(한국시간)부터 업로드 가능합니다.`);
         return;
     }
 
