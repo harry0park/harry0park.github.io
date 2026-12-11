@@ -534,16 +534,25 @@
     border-color: transparent transparent transparent #fff;
 }
 
-/* 고인 표시 (국화) */
+/* 혼주 이름: 두 줄의 시작 위치를 맞춤 (가장 긴 줄 기준으로 가운데, 각 줄은 왼쪽 정렬) */
+.family-description {
+    display: grid;
+    justify-content: center;
+    justify-items: start;
+}
+
+/* 고인 표시 (국화): 폭을 차지하지 않고 이름 왼쪽 바깥에 걸침 */
 .memorial-name {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15em;
+    position: relative;
 }
 .memorial-flower {
-    width: 1em;
-    height: 1em;
-    flex-shrink: 0;
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: 1.05em;
+    height: 1.35em;
+    margin-right: 0.1em;
+    transform: translateY(-58%);
 }
 
 /* 교통 수단 안내 (이라운지) */
