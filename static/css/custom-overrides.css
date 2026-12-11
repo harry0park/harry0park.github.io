@@ -533,3 +533,88 @@
     border-width: 5px 0 5px 8px;
     border-color: transparent transparent transparent #fff;
 }
+
+/* 고인 표시 (국화) */
+.memorial-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15em;
+}
+.memorial-flower {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
+/* 교통 수단 안내 (이라운지) */
+.transport-guide {
+    margin: 2em 0 0;
+    padding: 0 1.2em;
+    font-family: 'Noto Sans KR', sans-serif;
+    text-align: left;
+}
+.transport-row {
+    display: flex;
+    gap: 1em;
+    padding: 1.2em 0;
+    border-top: 1px solid #e5e5e5;
+}
+.transport-row:last-child {
+    border-bottom: 1px solid #e5e5e5;
+}
+.transport-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4em;
+    flex: 0 0 5.5em;
+    white-space: nowrap;
+    font-size: 0.9em;
+    color: var(--font-color-default);
+    line-height: 1.6;
+}
+.transport-label svg {
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: 0.2em;
+    flex-shrink: 0;
+}
+.transport-detail {
+    flex: 1;
+    min-width: 0;
+}
+.transport-detail p {
+    margin: 0;
+    font-size: 0.9em;
+    line-height: 1.7;
+    color: var(--font-color-default);
+}
+.transport-heading {
+    font-weight: 500;
+}
+.transport-heading:not(:first-child) {
+    margin-top: 0.6em !important;
+}
+.transport-item {
+    display: flex;
+    gap: 0.5em;
+    color: #666 !important;
+}
+.transport-tag {
+    flex-shrink: 0;
+    color: #999;
+}
+.transport-tag::before {
+    content: "[";
+}
+.transport-tag::after {
+    content: "]";
+}
+@media (max-width: 380px) {
+    .transport-row {
+        flex-direction: column;
+        gap: 0.5em;
+    }
+    .transport-label {
+        flex-basis: auto;
+    }
+}

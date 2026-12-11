@@ -553,7 +553,7 @@ class WeddingAnimationManager {
             '.location .title',
             '.location .venue',
             '.location .address-text',
-            '.location .map-image-container',
+            '.location .transport-guide',
             '.location .map-buttons-container',
             '.contact-section .title',
             '.contact-section .main-contacts',

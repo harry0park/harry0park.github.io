@@ -1614,7 +1614,7 @@ function handleKeydown(event) {
     );
 
     if (event.key === 'Escape') {
-        if (mapLightbox.style.display === 'flex') {
+        if (mapLightbox && mapLightbox.style.display === 'flex') {
             closeMapLightbox();
         } else if (guestbookModal.style.display === 'flex') {
             closeGuestbookModal();
@@ -1648,7 +1648,7 @@ document.addEventListener('click', function(event) {
         closeEditModal();
     } else if (event.target === editFormModal) {
         closeEditFormModal();
-    } else if (event.target === mapLightbox) {
+    } else if (mapLightbox && event.target === mapLightbox) {
         closeMapLightbox();
     } else if (event.target === rsvpModal) {
         closeRSVPModal();
