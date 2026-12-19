@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="650" viewBox="0 0 600 650" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="810" viewBox="0 0 600 810" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
   <title>서울대학교 이라운지 오시는 길 약도</title>
-  <rect width="600" height="650" fill="#fff"/>
+  <rect width="600" height="810" fill="#fff"/>
 
   <!-- 제목 -->
   <text x="300" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#5b3a32" letter-spacing="1">이라운지 오시는 길</text>
@@ -83,12 +83,19 @@
   <text x="535" y="422" font-size="12" fill="#666">302동</text>
 
   <!-- 범례 -->
-  <line x1="40" y1="540" x2="76" y2="540" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
-  <text x="88" y="545" font-size="15" fill="#444">버스 5511 · 5513  (서울대입구역 3번 출구)</text>
-  <line x1="40" y1="568" x2="56" y2="568" stroke="#2f6fd6" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
-  <line x1="62" y1="568" x2="76" y2="568" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>
-  <text x="88" y="573" font-size="15" fill="#444">관악산역 1번 출구 → 정문 정류장 도보 → 5511 · 5516</text>
-  <line x1="40" y1="596" x2="76" y2="596" stroke="#ef8a2b" stroke-width="6" stroke-linecap="round"/>
-  <text x="88" y="601" font-size="15" fill="#444">마을버스 관악02-1  (낙성대역 4번 출구)</text>
-  <text x="300" y="636" text-anchor="middle" font-size="12" fill="#999">※ 약도이며 실제 거리·방향과 다를 수 있습니다</text>
+  <line x1="40" y1="540" x2="84" y2="540" stroke="#2f6fd6" stroke-width="8" stroke-linecap="round"/>
+  <text x="104" y="548" font-size="23" font-weight="700" fill="#2f6fd6">버스 5511 · 5513</text>
+  <text x="104" y="576" font-size="18" fill="#444">2호선 서울대입구역 3번 출구</text>
+
+  <line x1="40" y1="614" x2="58" y2="614" stroke="#2f6fd6" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <line x1="64" y1="614" x2="84" y2="614" stroke="#2f6fd6" stroke-width="8" stroke-linecap="round"/>
+  <text x="104" y="622" font-size="23" font-weight="700" fill="#2f6fd6">버스 5511 · 5516</text>
+  <text x="104" y="650" font-size="18" fill="#444">신림선 관악산역 1번 출구 → 정문 정류장까지 도보</text>
+
+  <line x1="40" y1="688" x2="84" y2="688" stroke="#ef8a2b" stroke-width="8" stroke-linecap="round"/>
+  <text x="104" y="696" font-size="23" font-weight="700" fill="#e07a1b">마을버스 관악02-1</text>
+  <text x="104" y="724" font-size="18" fill="#444">2호선 낙성대역 4번 출구</text>
+
+  <text x="300" y="764" text-anchor="middle" font-size="14" font-weight="700" fill="#333">모두 제2공학관(종점)에서 하차</text>
+  <text x="300" y="788" text-anchor="middle" font-size="12" fill="#999">※ 약도이며 실제 거리·방향과 다를 수 있습니다</text>
 </svg>
