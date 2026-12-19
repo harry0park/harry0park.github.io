@@ -497,10 +497,10 @@ class WeddingAnimationManager {
     // 참석 의사 전달 모달 표시
     showAttendanceModal() {
         // 오늘 하루 보지 않기가 설정되어 있는지 확인
-        const hideUntil = localStorage.getItem('hideAttendanceNoticeUntil');
-        const now = new Date().getTime();
+        // main.js 의 hideAttendanceNoticeForToday() 가 저장하는 키와 동일해야 함
+        const hideUntil = localStorage.getItem('attendance-notice-hide-until');
 
-        if (hideUntil && now < parseInt(hideUntil)) {
+        if (hideUntil && new Date() < new Date(hideUntil)) {
             console.log('참석 의사 전달 모달: 오늘 하루 보지 않기 설정됨');
             return;
         }

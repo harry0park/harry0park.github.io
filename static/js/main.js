@@ -408,9 +408,10 @@ async function submitRSVP(event) {
 
     const formData = new FormData(event.target);
     const extraCount = parseInt(formData.get('companion-extra')) || 0;
+    // 참석 여부·식사 여부 질문은 폼에서 제외됨: 제출 = 참석으로 기록
     const data = {
         which_side: formData.get('which-side'),
-        can_attend: formData.get('can-attend'),
+        can_attend: formData.get('can-attend') || (config && config.content.modals.rsvp.can_attend_options.yes) || '참석',
         guest_name: formData.get('guest-name'),
         phone_number: formData.get('phone-number') || '',
         companion_count: extraCount + 1, // 본인 + 추가인원
@@ -423,16 +424,8 @@ async function submitRSVP(event) {
         alert('어느 분의 하객인지 선택해주세요.');
         return;
     }
-    if (!data.can_attend) {
-        alert('참석 여부를 선택해주세요.');
-        return;
-    }
     if (!data.guest_name.trim()) {
         alert('성함을 입력해주세요.');
-        return;
-    }
-    if (!data.meal_attendance) {
-        alert('식사 여부를 선택해주세요.');
         return;
     }
 
