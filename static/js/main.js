@@ -70,8 +70,8 @@ function loadConfig() {
 function increaseCompanionCount() {
     const input = document.getElementById('rsvp-companion-extra');
     if (!input) return;
-    const currentValue = parseInt(input.value) || 0;
-    if (currentValue < 9) {
+    const currentValue = parseInt(input.value) || 1;
+    if (currentValue < 10) {
         input.value = currentValue + 1;
     }
     setTimeout(reinitializeLucideIcons, 50);
@@ -80,8 +80,8 @@ function increaseCompanionCount() {
 function decreaseCompanionCount() {
     const input = document.getElementById('rsvp-companion-extra');
     if (!input) return;
-    const currentValue = parseInt(input.value) || 0;
-    if (currentValue > 0) {
+    const currentValue = parseInt(input.value) || 1;
+    if (currentValue > 1) {
         input.value = currentValue - 1;
     }
     setTimeout(reinitializeLucideIcons, 50);
@@ -364,7 +364,7 @@ function openRSVPModal() {
         form.reset();
         const extraInput = document.getElementById('rsvp-companion-extra');
         if (extraInput) {
-            extraInput.value = 0; // 추가인원은 기본 0
+            extraInput.value = 1; // 참석 인원(본인 포함) 기본 1명
         }
         document.querySelectorAll('#rsvp-modal .option-btn').forEach(btn => {
             btn.classList.remove('selected');
@@ -407,14 +407,15 @@ async function submitRSVP(event) {
     if (submitBtn.disabled) return;
 
     const formData = new FormData(event.target);
-    const extraCount = parseInt(formData.get('companion-extra')) || 0;
+    // 참석 인원: 본인 포함 총 인원 (1~10명)
+    const totalCount = Math.min(10, Math.max(1, parseInt(formData.get('attendee-count')) || 1));
     // 참석 여부·식사 여부 질문은 폼에서 제외됨: 제출 = 참석으로 기록
     const data = {
         which_side: formData.get('which-side'),
         can_attend: formData.get('can-attend') || (config && config.content.modals.rsvp.can_attend_options.yes) || '참석',
         guest_name: formData.get('guest-name'),
         phone_number: formData.get('phone-number') || '',
-        companion_count: extraCount + 1, // 본인 + 추가인원
+        companion_count: totalCount, // 본인 포함 총 인원
         meal_attendance: formData.get('meal-attendance') || ''
     };
 
@@ -2006,6 +2007,9 @@ function getUploadStartInfo() {
  * 현재 한국시간이 업로드 허용 시간인지 확인
  */
 function isUploadAllowed() {
+    // 테스트용: 주소 뒤에 ?upload-test 를 붙이면 시간 제한 없이 업로드 버튼 사용 가능
+    if (new URLSearchParams(window.location.search).has('upload-test')) return true;
+
     const info = getUploadStartInfo();
     return !info || new Date() >= info.date;
 }
