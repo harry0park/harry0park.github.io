@@ -627,3 +627,32 @@
         flex-basis: auto;
     }
 }
+
+/* 메인 사진: 예식 장소를 크고 굵게 */
+.cover .event-place {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-top: 0.15em;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* 참석 의사 전달 / 방명록 모달: 닫기 버튼이 잘 보이도록 */
+.form-modal-close {
+    width: 40px;
+    height: 40px;
+    z-index: 10;
+    background: #fff;
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 0; /* 공통 버튼 padding 때문에 아이콘이 0px로 눌려 보이지 않던 문제 */
+}
+.form-modal-close i,
+.form-modal-close svg {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    flex-shrink: 0;
+    stroke-width: 2.5;
+}
